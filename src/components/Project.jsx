@@ -6,6 +6,7 @@ const Project = ({
   description,
   subDescription,
   href,
+  hrefLabel,
   image,
   screenshots,
   tags,
@@ -63,6 +64,7 @@ const Project = ({
             screenshots={screenshots}
             tags={tags}
             href={href}
+            hrefLabel={hrefLabel}
             closeModal={() => setIsOpen(false)}
           />
         )}
@@ -103,6 +105,7 @@ const Project = ({
           screenshots={screenshots}
           tags={tags}
           href={href}
+            hrefLabel={hrefLabel}
           closeModal={() => setIsOpen(false)}
         />
       )}

@@ -8,6 +8,7 @@ const ProjectDetails = ({
   screenshots,
   tags,
   href,
+  hrefLabel = "View Project",
   closeModal,
 }) => {
   const hasCollage = screenshots && screenshots.length > 1;
@@ -74,7 +75,7 @@ const ProjectDetails = ({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-medium cursor-pointer hover-animation text-white hover:text-lavender"
               >
-                View Project
+                {hrefLabel}
                 <img src="assets/arrow-up.svg" className="size-4" />
               </a>
             )}
