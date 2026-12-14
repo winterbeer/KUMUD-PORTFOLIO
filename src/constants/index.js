@@ -2,6 +2,9 @@ export const myProjects = [
   {
     id: 7,
     title: "Parts Desk — Offline-First Claim Tracker",
+    video: "/assets/videos/parts-desk.mp4",
+    plain:
+      "Staff at different sites can request spare parts from their phone — even with no signal — and everyone sees exactly where each request stands, with no email chains.",
     description:
       "An installable offline-first PWA for tracking spare-parts claims and orders — branches raise a claim, Spares quotes, orders and dispatches, and one chat per ticket replaces the email threads. Built with no framework and no build step.",
     subDescription: [
@@ -27,6 +30,9 @@ export const myProjects = [
   {
     id: 6,
     title: "Service Follow-up Agent",
+    video: "/assets/videos/service-agent.mp4",
+    plain:
+      "Reads the daily service report, asks the coordinator only the few questions that matter (typed or spoken, even in Hindi), and sends management a clear weekly report.",
     description:
       "An AI agent that keeps field-service tickets moving — it reads a branch's daily report, cross-checks it against the CRM, asks the coordinator short targeted questions (typed or by voice, Hindi/Hinglish friendly), and sends management a weekly report.",
     subDescription: [
@@ -54,6 +60,8 @@ export const myProjects = [
   {
     id: 5,
     title: "FollowUp Copilot — CRM Accountability Agent",
+    plain:
+      "Compares what a sales rep logged with what actually happened, then asks the follow-up question a manager would ask — for every lead, every day.",
     description:
       "An agentic assistant that cross-checks a sales rep's daily CRM activity against what actually happened, then asks the specific follow-up question a manager would ask — for every lead, every day.",
     subDescription: [
@@ -77,6 +85,8 @@ export const myProjects = [
   {
     id: 1,
     title: "Sakhi — Maternal Care Assistant",
+    plain:
+      "A friendly chat assistant that gives pregnant women trusted guidance on symptoms and nutrition, running privately on their own device.",
     description:
       "An AI-powered maternal care assistant designed to support pregnant women with accessible health guidance, symptom awareness, and nutrition recommendations through a conversational interface.",
     subDescription: [
@@ -104,6 +114,8 @@ export const myProjects = [
   {
     id: 2,
     title: "Ideal Customer Profile Generator",
+    plain:
+      "Describe your product in one sentence, and a team of AI agents works out exactly who your ideal customer is and writes the report for you.",
     description:
       "A multi-agent system that generates Ideal Customer Profiles from a plain-English product description — with routing, parallel specialists, a critic loop, and self-refinement. Built on n8n and Groq.",
     subDescription: [
@@ -141,6 +153,8 @@ export const myProjects = [
   {
     id: 3,
     title: "CRM Service Dashboard Automation",
+    plain:
+      "Turns messy weekly service data into clear dashboards for each manager, automatically, every Monday — no manual work.",
     description:
       "A TypeScript-based Excel Office Script that automates the full CRM data pipeline for a service operations team — transforming raw ticket data into role-specific dashboards, engineer analytics, and weekly summaries with zero manual effort.",
     subDescription: [
@@ -168,6 +182,8 @@ export const myProjects = [
   {
     id: 4,
     title: "Company Brain",
+    plain:
+      "A company assistant that instantly answers product and price questions and remembers every conversation.",
     description:
       "A production-grade AI assistant built for a machinery company — answers product queries, fetches live prices from Google Sheets, and remembers every conversation. A full agentic system deployed internally.",
     subDescription: [

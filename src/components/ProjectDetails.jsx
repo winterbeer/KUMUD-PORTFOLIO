@@ -5,6 +5,8 @@ const ProjectDetails = ({
   description,
   subDescription,
   image,
+  video,
+  plain,
   screenshots,
   tags,
   href,
@@ -27,8 +29,20 @@ const ProjectDetails = ({
           <img src="assets/close.svg" className="w-6 h-6" />
         </button>
 
-        {/* Collage or single image */}
-        {hasCollage ? (
+        {/* Demo video, collage, or single image */}
+        {video ? (
+          <video
+            src={video}
+            poster={image}
+            className="w-full aspect-video bg-black rounded-t-2xl"
+            controls
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+        ) : hasCollage ? (
           <div className="w-full h-52 rounded-t-2xl overflow-hidden grid grid-cols-2 gap-0.5 bg-black/20">
             {/* Left: large image */}
             <img
@@ -53,6 +67,14 @@ const ProjectDetails = ({
 
         <div className="p-5">
           <h5 className="mb-2 text-2xl font-bold text-white">{title}</h5>
+          {plain && (
+            <p className="px-4 py-3 mb-4 text-base text-white border rounded-lg border-purple-500/30 bg-purple-500/10">
+              <span className="block mb-1 text-xs font-semibold tracking-widest uppercase text-purple-300">
+                In simple words
+              </span>
+              {plain}
+            </p>
+          )}
           <p className="mb-3 font-normal text-neutral-400">{description}</p>
           {subDescription.map((subDesc, index) => (
             <p key={index} className="mb-3 font-normal text-neutral-400" dangerouslySetInnerHTML={{ __html: subDesc }} />

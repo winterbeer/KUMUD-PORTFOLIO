@@ -8,6 +8,8 @@ const Project = ({
   href,
   hrefLabel,
   directLink,
+  video,
+  plain,
   image,
   screenshots,
   tags,
@@ -66,6 +68,8 @@ const Project = ({
             description={description}
             subDescription={subDescription}
             image={image}
+            video={video}
+            plain={plain}
             screenshots={screenshots}
             tags={tags}
             href={href}
@@ -107,6 +111,8 @@ const Project = ({
           description={description}
           subDescription={subDescription}
           image={image}
+          video={video}
+          plain={plain}
           screenshots={screenshots}
           tags={tags}
           href={href}
