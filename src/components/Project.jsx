@@ -7,6 +7,7 @@ const Project = ({
   subDescription,
   href,
   hrefLabel,
+  directLink,
   image,
   screenshots,
   tags,
@@ -18,6 +19,10 @@ const Project = ({
 
   const handleOpen = () => {
     setPreview(null);
+    if (directLink && href) {
+      window.open(href, "_blank", "noopener,noreferrer");
+      return;
+    }
     setIsOpen(true);
   };
 
@@ -26,6 +31,7 @@ const Project = ({
       <>
         <div
           className="relative my-6 rounded-xl border border-purple-500/40 bg-gradient-to-r from-purple-950/30 via-indigo-950/20 to-transparent px-6 py-8 overflow-hidden cursor-pointer"
+          onClick={handleOpen}
           onMouseEnter={() => !isOpen && setPreview(hoverData)}
           onMouseLeave={() => setPreview(null)}
         >
@@ -45,11 +51,10 @@ const Project = ({
               </div>
             </div>
             <button
-              onClick={handleOpen}
               className="flex items-center gap-1 cursor-pointer hover-animation"
               style={{color: "rgba(196,181,253,0.9)"}}
             >
-              Read More
+              {directLink && hrefLabel ? hrefLabel : "Read More"}
               <img src="assets/arrow-right.svg" className="w-5" />
             </button>
           </div>

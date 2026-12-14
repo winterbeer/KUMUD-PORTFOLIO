@@ -1,5 +1,80 @@
 export const myProjects = [
   {
+    id: 7,
+    title: "Parts Desk — Offline-First Claim Tracker",
+    description:
+      "An installable offline-first PWA for tracking spare-parts claims and orders — branches raise a claim, Spares quotes, orders and dispatches, and one chat per ticket replaces the email threads. Built with no framework and no build step.",
+    subDescription: [
+      "<strong>Event sourcing.</strong> Nothing is overwritten or deleted — every step is an append-only log entry and ticket state is computed from the log, so every ticket has a full timeline.",
+      "<strong>One rules file, two places.</strong> The same <code>core.js</code> runs in the browser offline and on the server as the final judge before any action is accepted.",
+      "<strong>Offline-first sync.</strong> Actions queue in IndexedDB and sync in batches with a cursor when signal returns; photos upload first and retry.",
+      "<strong>Scoped and tested.</strong> Role and branch scoping hides supplier names and prices from branches, with Web Push alerts and ~30 plain Node test suites. Runs on Cloudflare Workers and D1's free plan.",
+    ],
+    href: "https://github.com/winterbeer/parts-desk",
+    logo: "",
+    image: "/assets/projects/parts-desk-1.jpg",
+    screenshots: [
+      "/assets/projects/parts-desk-1.jpg",
+      "/assets/projects/parts-desk-2.jpg",
+      "/assets/projects/parts-desk-3.jpg",
+    ],
+    tags: [
+      { id: 1, name: "Cloudflare Workers", path: "/assets/logos/cloudflare.svg" },
+      { id: 2, name: "D1", path: "/assets/logos/sqlite.svg" },
+      { id: 3, name: "JavaScript", path: "/assets/logos/javascript.svg" },
+    ],
+  },
+  {
+    id: 6,
+    title: "Service Follow-up Agent",
+    description:
+      "An AI agent that keeps field-service tickets moving — it reads a branch's daily report, cross-checks it against the CRM, asks the coordinator short targeted questions (typed or by voice, Hindi/Hinglish friendly), and sends management a weekly report.",
+    subDescription: [
+      "<strong>Claude proposes, code decides.</strong> The LLM reads, judges and plans; a Cloudflare Worker is the only write path to memory and rejects any fact not backed by an exact quote from the coordinator's own answer.",
+      "<strong>Hand-rolled MCP server.</strong> A stateless 28-tool MCP endpoint drives the agent from scheduled Claude tasks and a Claude skill — no API key, no always-on server.",
+      "<strong>Memory that can't mix up.</strong> One SQLite Durable Object per branch, answers bound to tickets by question ID, append-only history and daily snapshots.",
+      "<strong>Voice in, report out.</strong> Workers AI Whisper transcribes spoken answers; deterministic Python checks and colour-coded close dates feed a read-only management view. All on Cloudflare's free plan.",
+    ],
+    href: "https://github.com/winterbeer/service-agent",
+    logo: "",
+    image: "/assets/projects/service-agent-1.jpg",
+    screenshots: [
+      "/assets/projects/service-agent-1.jpg",
+      "/assets/projects/service-agent-2.jpg",
+      "/assets/projects/service-agent-3.jpg",
+    ],
+    tags: [
+      { id: 1, name: "Claude", path: "/assets/logos/anthropic.svg" },
+      { id: 2, name: "MCP", path: "/assets/logos/mcp.svg" },
+      { id: 3, name: "Cloudflare Workers", path: "/assets/logos/cloudflare.svg" },
+      { id: 4, name: "SQLite", path: "/assets/logos/sqlite.svg" },
+      { id: 5, name: "Python", path: "/assets/logos/python.svg" },
+    ],
+  },
+  {
+    id: 5,
+    title: "FollowUp Copilot — CRM Accountability Agent",
+    description:
+      "An agentic assistant that cross-checks a sales rep's daily CRM activity against what actually happened, then asks the specific follow-up question a manager would ask — for every lead, every day.",
+    subDescription: [
+      "<strong>Catches what CRM notes hide.</strong> Flags prematurely marked wins and vague entries like \"sent details\", then asks one targeted question per lead, naming the lead and city.",
+      "<strong>Memory that doesn't drop commitments.</strong> Postgres-backed LangGraph agent resurfaces unresolved leads and tracks \"kal/tomorrow\" promises through a 3-tier queue that never caps urgent items.",
+      "<strong>Flat token cost.</strong> Replaced raw chat history with a ~200-token rolling session summary, fixing Groq rate-limit failures by lead 10–15 without losing pattern detection.",
+      "<strong>Resilient by design.</strong> Silent fallback from Qwen3-32B to GLM-4.5-Flash, daily management digest via APScheduler, and a deterministic + LLM-judge eval harness.",
+    ],
+    href: "https://github.com/winterbeer/crm-followup-agent",
+    logo: "",
+    image: "/assets/projects/crm-dashboard.jpg",
+    tags: [
+      { id: 1, name: "LangGraph", path: "/assets/logos/langgraph.svg" },
+      { id: 2, name: "FastAPI", path: "/assets/logos/fastapi.svg" },
+      { id: 3, name: "PostgreSQL", path: "/assets/logos/postgresql.svg" },
+      { id: 4, name: "Groq", path: "/assets/logos/groq.svg" },
+      { id: 5, name: "Node.js", path: "/assets/logos/nodejs.svg" },
+      { id: 6, name: "Docker", path: "/assets/logos/docker.svg" },
+    ],
+  },
+  {
     id: 1,
     title: "Sakhi — Maternal Care Assistant",
     description:
@@ -101,8 +176,9 @@ export const myProjects = [
       "<strong>Live pricing.</strong> 241-row Google Sheet queried on every request — fuzzy model matching handles typos, case mismatches, and non-breaking hyphens.",
       "<strong>Production-hardened.</strong> JWT admin auth, Docker Compose orchestration, pre-push secret scanning, and isolated thread state per conversation.",
     ],
-    href: "https://drive.google.com/file/d/1LNTJAQPwLuRA5ORzx2ySap4aC4I4oAmz/view",
+    href: "https://drive.google.com/file/d/1LNTJAQPwLuRA5ORzx2ySap4aC4I4oAmz/view?usp=sharing",
     hrefLabel: "Watch Demo",
+    directLink: true,
     logo: "",
     featured: true,
     image: "/assets/projects/company-brain.jpg",
@@ -114,81 +190,6 @@ export const myProjects = [
       { id: 5, name: "PostgreSQL", path: "/assets/logos/postgresql.svg" },
       { id: 6, name: "Docker", path: "/assets/logos/docker.svg" },
       { id: 7, name: "Python", path: "/assets/logos/python.svg" },
-    ],
-  },
-  {
-    id: 5,
-    title: "FollowUp Copilot — CRM Accountability Agent",
-    description:
-      "An agentic assistant that cross-checks a sales rep's daily CRM activity against what actually happened, then asks the specific follow-up question a manager would ask — for every lead, every day.",
-    subDescription: [
-      "<strong>Catches what CRM notes hide.</strong> Flags prematurely marked wins and vague entries like \"sent details\", then asks one targeted question per lead, naming the lead and city.",
-      "<strong>Memory that doesn't drop commitments.</strong> Postgres-backed LangGraph agent resurfaces unresolved leads and tracks \"kal/tomorrow\" promises through a 3-tier queue that never caps urgent items.",
-      "<strong>Flat token cost.</strong> Replaced raw chat history with a ~200-token rolling session summary, fixing Groq rate-limit failures by lead 10–15 without losing pattern detection.",
-      "<strong>Resilient by design.</strong> Silent fallback from Qwen3-32B to GLM-4.5-Flash, daily management digest via APScheduler, and a deterministic + LLM-judge eval harness.",
-    ],
-    href: "https://github.com/winterbeer/crm-followup-agent",
-    logo: "",
-    image: "/assets/projects/crm-dashboard.jpg",
-    tags: [
-      { id: 1, name: "LangGraph", path: "/assets/logos/langgraph.svg" },
-      { id: 2, name: "FastAPI", path: "/assets/logos/fastapi.svg" },
-      { id: 3, name: "PostgreSQL", path: "/assets/logos/postgresql.svg" },
-      { id: 4, name: "Groq", path: "/assets/logos/groq.svg" },
-      { id: 5, name: "Node.js", path: "/assets/logos/nodejs.svg" },
-      { id: 6, name: "Docker", path: "/assets/logos/docker.svg" },
-    ],
-  },
-  {
-    id: 6,
-    title: "Service Follow-up Agent",
-    description:
-      "An AI agent that keeps field-service tickets moving — it reads a branch's daily report, cross-checks it against the CRM, asks the coordinator short targeted questions (typed or by voice, Hindi/Hinglish friendly), and sends management a weekly report.",
-    subDescription: [
-      "<strong>Claude proposes, code decides.</strong> The LLM reads, judges and plans; a Cloudflare Worker is the only write path to memory and rejects any fact not backed by an exact quote from the coordinator's own answer.",
-      "<strong>Hand-rolled MCP server.</strong> A stateless 28-tool MCP endpoint drives the agent from scheduled Claude tasks and a Claude skill — no API key, no always-on server.",
-      "<strong>Memory that can't mix up.</strong> One SQLite Durable Object per branch, answers bound to tickets by question ID, append-only history and daily snapshots.",
-      "<strong>Voice in, report out.</strong> Workers AI Whisper transcribes spoken answers; deterministic Python checks and colour-coded close dates feed a read-only management view. All on Cloudflare's free plan.",
-    ],
-    href: "https://github.com/winterbeer/service-agent",
-    logo: "",
-    image: "/assets/projects/service-agent-1.jpg",
-    screenshots: [
-      "/assets/projects/service-agent-1.jpg",
-      "/assets/projects/service-agent-2.jpg",
-      "/assets/projects/service-agent-3.jpg",
-    ],
-    tags: [
-      { id: 1, name: "Claude", path: "/assets/logos/anthropic.svg" },
-      { id: 2, name: "MCP", path: "/assets/logos/mcp.svg" },
-      { id: 3, name: "Cloudflare Workers", path: "/assets/logos/cloudflare.svg" },
-      { id: 4, name: "SQLite", path: "/assets/logos/sqlite.svg" },
-      { id: 5, name: "Python", path: "/assets/logos/python.svg" },
-    ],
-  },
-  {
-    id: 7,
-    title: "Parts Desk — Offline-First Claim Tracker",
-    description:
-      "An installable offline-first PWA for tracking spare-parts claims and orders — branches raise a claim, Spares quotes, orders and dispatches, and one chat per ticket replaces the email threads. Built with no framework and no build step.",
-    subDescription: [
-      "<strong>Event sourcing.</strong> Nothing is overwritten or deleted — every step is an append-only log entry and ticket state is computed from the log, so every ticket has a full timeline.",
-      "<strong>One rules file, two places.</strong> The same <code>core.js</code> runs in the browser offline and on the server as the final judge before any action is accepted.",
-      "<strong>Offline-first sync.</strong> Actions queue in IndexedDB and sync in batches with a cursor when signal returns; photos upload first and retry.",
-      "<strong>Scoped and tested.</strong> Role and branch scoping hides supplier names and prices from branches, with Web Push alerts and ~30 plain Node test suites. Runs on Cloudflare Workers and D1's free plan.",
-    ],
-    href: "https://github.com/winterbeer/parts-desk",
-    logo: "",
-    image: "/assets/projects/parts-desk-1.jpg",
-    screenshots: [
-      "/assets/projects/parts-desk-1.jpg",
-      "/assets/projects/parts-desk-2.jpg",
-      "/assets/projects/parts-desk-3.jpg",
-    ],
-    tags: [
-      { id: 1, name: "Cloudflare Workers", path: "/assets/logos/cloudflare.svg" },
-      { id: 2, name: "D1", path: "/assets/logos/sqlite.svg" },
-      { id: 3, name: "JavaScript", path: "/assets/logos/javascript.svg" },
     ],
   },
 ];
