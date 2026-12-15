@@ -156,11 +156,15 @@ function VideoLibrary() {
   );
 }
 
-const exploring = [
-  { icon: "🧪", label: "LLM Evaluation", sub: "LangSmith · Ragas" },
-  { icon: "🗄️", label: "Vector Search", sub: "pgvector · Pinecone" },
-  { icon: "☁️", label: "Agent Deployment", sub: "Fly.io · Railway · Docker" },
+const steps = [
+  { title: "Understand", body: "Sit with the people who will use it. Find the real problem before choosing any tool." },
+  { title: "Design", body: "Pick the simplest setup that fits the data — lookups, retrieval or agents." },
+  { title: "Build", body: "Ship a working version fast, with safety checks from day one." },
+  { title: "Prove", body: "Test on real cases and measure quality, not just how well it demos." },
+  { title: "Run", body: "Deploy, monitor and keep improving it as the team uses it." },
 ];
+
+const exploring = ["LLM Evaluation", "Vector Search", "Agent Deployment", "MCP Servers"];
 
 const skills = [
   { category: "Languages", items: ["Python", "C"] },
@@ -183,28 +187,54 @@ export default function Testimonial() {
 
       <VideoLibrary />
 
-      {/* ── Currently Exploring ── */}
+      {/* ── How I Work: process path ── */}
       <motion.h2 className="text-heading mt-24" {...fadeUp(0)}>
-        Currently Exploring
+        How I Work
       </motion.h2>
+      <motion.p className="mt-4 text-neutral-400 max-w-2xl" {...fadeUp(0.1)}>
+        From the first conversation to a system people rely on every day.
+      </motion.p>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-        {exploring.map((item, i) => (
+      <div className="relative grid grid-cols-1 gap-10 mt-14 md:grid-cols-5 md:gap-6">
+        {/* connecting line (desktop) */}
+        <motion.div
+          className="absolute hidden h-px origin-left md:block top-7 left-[10%] right-[10%] bg-gradient-to-r from-purple-500/20 via-purple-400/70 to-purple-500/20"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          transition={{ duration: 1.2, ease }}
+          viewport={{ once: true, margin: "-80px" }}
+        />
+        {steps.map((step, i) => (
           <motion.div
-            key={i}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: i * 0.12, ease }}
-            viewport={{ once: true, margin: "-50px" }}
-            whileHover={{ x: 6, borderColor: "rgba(192,132,252,0.35)" }}
-            className="flex items-center gap-6 border border-white/10 rounded-2xl px-8 py-7 bg-gradient-to-r from-white/[0.06] to-transparent cursor-default transition-colors duration-300"
+            key={step.title}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: i * 0.18, ease }}
+            viewport={{ once: true, margin: "-60px" }}
+            className="relative flex gap-5 md:flex-col md:items-center md:gap-4 md:text-center"
           >
-            <span className="text-4xl shrink-0">{item.icon}</span>
+            <span className="relative z-10 flex items-center justify-center w-14 h-14 text-xl font-bold text-white border-2 rounded-full shrink-0 border-purple-400/60 bg-midnight shadow-[0_0_24px_rgba(168,85,247,0.35)]">
+              {i + 1}
+            </span>
             <div>
-              <p className="text-white font-semibold text-lg">{item.label}</p>
-              <p className="text-sm text-neutral-500 mt-1">{item.sub}</p>
+              <p className="text-xl font-semibold text-white">{step.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-400">{step.body}</p>
             </div>
           </motion.div>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 mt-8">
+        <span className="text-sm font-semibold tracking-widest uppercase text-neutral-500">
+          Currently exploring
+        </span>
+        {exploring.map((label) => (
+          <span
+            key={label}
+            className="px-4 py-2 text-sm font-medium border rounded-full border-white/15 text-neutral-200 bg-white/5"
+          >
+            {label}
+          </span>
         ))}
       </div>
 
