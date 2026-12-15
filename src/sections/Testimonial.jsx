@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
+import { myProjects } from "../constants";
 
 const ease = [0.25, 0.46, 0.45, 0.94];
 
@@ -9,23 +11,150 @@ const fadeUp = (delay = 0) => ({
   viewport: { once: true, margin: "-50px" },
 });
 
-const principles = [
-  {
-    number: "01",
-    title: "Decompose before you build",
-    body: "You never jump to code. For ICP generation: you broke it into Router → 4 parallel specialists → Synthesizer → Critic → Refinement loop. For the CRM: you mapped each manager's actual question before writing a query. The architecture always comes from the problem, not before it.",
-  },
-  {
-    number: "02",
-    title: "The data tells you the architecture",
-    body: "You looked at a 242-machine structured catalog and chose tool-calling over RAG — because you asked \"what shape is this data?\" first. Most engineers default to what's trending. You default to what fits. That's a senior instinct.",
-  },
-  {
-    number: "03",
-    title: "Resilience is designed in, not added on",
-    body: "The CRM has a 7-day rolling archive. Company Brain has a pre-push secret scanner. The ICP has a critic loop that rewrites if score < 7. You don't patch failure modes after shipping — you design them out before.",
-  },
-];
+// Video library — titles and plain-English text come from the project data.
+const library = [
+  { projectId: 4, video: "/assets/videos/company-brain.mp4", poster: "/assets/projects/company-brain.jpg", duration: "1:03" },
+  { projectId: 6, video: "/assets/videos/service-agent.mp4", poster: "/assets/projects/service-agent-1.jpg", duration: "0:45" },
+  { projectId: 7, video: "/assets/videos/parts-desk.mp4", poster: "/assets/projects/parts-desk-1.jpg", duration: "2:04" },
+].map((item) => {
+  const project = myProjects.find((p) => p.id === item.projectId);
+  return {
+    ...item,
+    title: project.title.split(" — ")[0],
+    plain: project.plain,
+    href: project.href,
+  };
+});
+
+function VideoTile({ item, onOpen, wide }) {
+  const videoRef = useRef(null);
+
+  // Hover (desktop) shows a silent preview; click opens the full video with sound.
+  const preview = () => {
+    const v = videoRef.current;
+    if (v) v.play().catch(() => {});
+  };
+  const stopPreview = () => {
+    const v = videoRef.current;
+    if (v) {
+      v.pause();
+      v.currentTime = 0;
+    }
+  };
+
+  return (
+    <motion.button
+      {...fadeUp(0)}
+      onClick={() => onOpen(item)}
+      onMouseEnter={preview}
+      onMouseLeave={stopPreview}
+      aria-label={`Play ${item.title} demo`}
+      className={`group relative block w-full overflow-hidden bg-black cursor-pointer aspect-video ${
+        wide ? "md:col-span-2 md:aspect-[21/9]" : ""
+      }`}
+    >
+      <img
+        src={item.poster}
+        alt=""
+        className="absolute inset-0 object-cover w-full h-full"
+      />
+      <video
+        ref={videoRef}
+        src={item.video}
+        className="absolute inset-0 object-cover w-full h-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        muted
+        loop
+        playsInline
+        preload="none"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+
+      {/* Play button */}
+      <span className="absolute inset-0 flex items-center justify-center">
+        <span className="flex items-center justify-center w-16 h-16 text-2xl text-white transition-transform duration-300 border-2 rounded-full border-white/80 bg-black/30 backdrop-blur-sm group-hover:scale-110 group-hover:bg-purple-500/60">
+          ▶
+        </span>
+      </span>
+
+      {/* Caption */}
+      <span className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 p-5 text-left">
+        <span>
+          <span className="block text-xl font-semibold text-white">{item.title}</span>
+          <span className="hidden mt-1 text-sm text-neutral-300 md:block max-w-xl">
+            {item.plain}
+          </span>
+        </span>
+        <span className="px-2 py-1 text-xs text-white rounded shrink-0 bg-black/70">
+          {item.duration}
+        </span>
+      </span>
+    </motion.button>
+  );
+}
+
+function VideoLightbox({ item, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-5xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          onClick={onClose}
+          aria-label="Close video"
+          className="absolute right-0 px-3 py-1 text-3xl leading-none text-white -top-12 hover:text-purple-300 cursor-pointer"
+        >
+          ×
+        </button>
+        <video
+          src={item.video}
+          poster={item.poster}
+          className="w-full bg-black rounded-xl aspect-video"
+          controls
+          autoPlay
+          playsInline
+        />
+        <p className="mt-4 text-xl font-semibold text-white">{item.title}</p>
+        <p className="mt-1 text-neutral-400">{item.plain}</p>
+      </div>
+    </div>
+  );
+}
+
+function VideoLibrary() {
+  const [open, setOpen] = useState(null);
+  const odd = library.length % 2 === 1;
+
+  return (
+    <>
+      <div className="grid grid-cols-1 gap-1 mt-12 md:grid-cols-2 overflow-hidden rounded-2xl">
+        {library.map((item, i) => (
+          <VideoTile
+            key={item.projectId}
+            item={item}
+            onOpen={setOpen}
+            wide={odd && i === library.length - 1}
+          />
+        ))}
+      </div>
+      {open && <VideoLightbox item={open} onClose={() => setOpen(null)} />}
+    </>
+  );
+}
 
 const exploring = [
   { icon: "🧪", label: "LLM Evaluation", sub: "LangSmith · Ragas" },
@@ -44,35 +173,15 @@ export default function Testimonial() {
   return (
     <div className="c-space section-spacing">
 
-      {/* ── How I Approach Problems ── */}
+      {/* ── See It In Action: video library ── */}
       <motion.h2 className="text-heading" {...fadeUp(0)}>
-        How I Approach Problems
+        See It In Action
       </motion.h2>
+      <motion.p className="mt-4 text-neutral-400 max-w-2xl" {...fadeUp(0.1)}>
+        Short demos of real systems I built. No code needed. Click any video to watch.
+      </motion.p>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
-        {principles.map((p, i) => (
-          <motion.div
-            key={i}
-            {...fadeUp(i * 0.15)}
-            whileHover={{ scale: 1.02, borderColor: "rgba(192,132,252,0.35)" }}
-            className="relative flex flex-col border border-white/10 rounded-2xl p-8 bg-gradient-to-b from-white/[0.06] to-transparent overflow-hidden cursor-default transition-colors duration-300"
-          >
-            <div className="pointer-events-none absolute -top-8 -right-8 w-48 h-48 rounded-full bg-purple-500/5 blur-3xl" />
-            <motion.span
-              className="text-8xl font-bold select-none mb-6"
-              style={{ color: "rgba(192,132,252,0.12)", lineHeight: 1 }}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: i * 0.15 + 0.25, ease }}
-              viewport={{ once: true }}
-            >
-              {p.number}
-            </motion.span>
-            <p className="text-lg font-semibold text-white mb-4">{p.title}</p>
-            <p className="text-base text-neutral-400 leading-relaxed">{p.body}</p>
-          </motion.div>
-        ))}
-      </div>
+      <VideoLibrary />
 
       {/* ── Currently Exploring ── */}
       <motion.h2 className="text-heading mt-24" {...fadeUp(0)}>
