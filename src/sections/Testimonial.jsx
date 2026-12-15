@@ -164,14 +164,16 @@ const steps = [
   { title: "Run", body: "Deploy, monitor and keep improving it as the team uses it." },
 ];
 
-const exploring = ["LLM Evaluation", "Vector Search", "Agent Deployment", "MCP Servers"];
-
 const skills = [
-  { category: "Languages", items: ["Python", "C"] },
-  { category: "AI / Agents", items: ["LangChain", "LangGraph", "RAG", "Tool-use Agents", "LLMOps"] },
+  { category: "GenAI & LLMs", items: ["LangGraph", "LangChain", "Agentic AI", "Tool-Calling", "RAG", "Prompt Engineering", "LLM APIs", "MCP"] },
+  { category: "ML & Vector DBs", items: ["PyTorch", "TensorFlow", "Embeddings", "pgvector", "ChromaDB"] },
+  { category: "LLMOps", items: ["LLM Evaluation", "Regression Datasets", "Production Tracing", "Guardrails", "Human-in-the-Loop"] },
+  { category: "Backend & Data", items: ["Python", "TypeScript", "SQL", "FastAPI", "REST APIs", "Express.js", "PostgreSQL", "MongoDB"] },
+  { category: "Cloud & DevOps", items: ["Serverless (Cloudflare Workers)", "Docker", "CI/CD", "Git", "Azure basics"] },
+  { category: "Testing & Security", items: ["Vitest", "End-to-End Tests", "RBAC", "JWT", "Password Hashing", "Secret Scanning"] },
   { category: "Automation", items: ["n8n", "Excel Office Scripts", "Workflow Design"] },
-  { category: "Infrastructure", items: ["FastAPI", "Docker", "PostgreSQL", "SQL", "Git"] },
 ];
+
 
 export default function Testimonial() {
   return (
@@ -224,26 +226,12 @@ export default function Testimonial() {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 mt-8">
-        <span className="text-sm font-semibold tracking-widest uppercase text-neutral-500">
-          Currently exploring
-        </span>
-        {exploring.map((label) => (
-          <span
-            key={label}
-            className="px-4 py-2 text-sm font-medium border rounded-full border-white/15 text-neutral-200 bg-white/5"
-          >
-            {label}
-          </span>
-        ))}
-      </div>
-
       {/* ── Skills ── */}
       <motion.h2 className="text-heading mt-24" {...fadeUp(0)}>
         Skills
       </motion.h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
         {skills.map((group, i) => (
           <motion.div
             key={i}
