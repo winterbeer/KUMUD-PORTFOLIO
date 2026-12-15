@@ -252,10 +252,10 @@ export const experiences = [
     job: "HCA (Full-time)",
     date: "Dec 2025 – Present",
     contents: [
-      "Joined full-time 7 months before graduating — the problems were too interesting to wait.",
-      "Built Company Brain: a production AI assistant for a 242-machine catalog. <strong style='color:#c084fc'>Chose tool-calling over RAG</strong> — structured data deserves structured tools, not vector search.",
-      "Conversation memory backed by PostgreSQL via LangGraph — survives restarts, reboots, anything short of a volume wipe.",
-      "Built CRM dashboards by mapping each manager's actual question first. Same raw data, three different answers — <strong style='color:#c084fc'>because I asked before I built.</strong>",
+      "Build and deploy <strong style='color:#c084fc'>agentic AI</strong> and <strong style='color:#c084fc'>RAG</strong> systems used daily across service and sales teams.",
+      "<strong style='color:#c084fc'>Agentic workflows</strong> with tool use, memory and multi-step reasoning, running in production.",
+      "<strong style='color:#c084fc'>RAG</strong> pipelines and retrieval tuned for accurate, grounded answers.",
+      "Own the full lifecycle: architecture, evaluation, deployment and monitoring.",
     ],
   },
 ];
